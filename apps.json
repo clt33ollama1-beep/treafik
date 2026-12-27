@@ -3,10 +3,5 @@
     "name": "Portal",
     "description": "Main page listing all your docker apps with their host links.",
     "host": "http://portal.localhost"
-  },
-  {
-    "name": "Whoami",
-    "description": "Sample Traefik app that returns request details — useful to verify routing works.",
-    "host": "http://whoami.localhost"
   }
 ]

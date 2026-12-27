@@ -19,10 +19,13 @@ services:
     restart: unless-stopped
     volumes:
       - ./apps.json:/data/apps.json:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro # lets the portal scan the Docker provider
     networks:
       - proxy
     labels:
       - traefik.enable=true
+      - app.name=Portal
+      - app.description=Main page listing all docker apps served through Traefik.
       - traefik.http.routers.portal.rule=Host(`portal.localhost`)
       - traefik.http.routers.portal.entrypoints=web
       - traefik.http.services.portal.loadbalancer.server.port=80
@@ -35,6 +38,8 @@ services:
       - proxy
     labels:
       - traefik.enable=true
+      - app.name=Whoami
+      - app.description=Sample Traefik app that returns request details — useful to verify routing works.
       - traefik.http.routers.whoami.rule=Host(`whoami.localhost`)
       - traefik.http.routers.whoami.entrypoints=web
       - traefik.http.services.whoami.loadbalancer.server.port=80
