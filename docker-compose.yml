@@ -26,7 +26,7 @@ services:
       - traefik.enable=true
       - app.name=Portal
       - app.description=Main page listing all docker apps served through Traefik.
-      - traefik.http.routers.portal.rule=Host(`portal.localhost`)
+      - traefik.http.routers.portal.rule=Host(`portal.taiji.freeddns.org`) || Host(`portal.localhost`)
       - traefik.http.routers.portal.entrypoints=web
       - traefik.http.services.portal.loadbalancer.server.port=80
 

@@ -2,6 +2,6 @@
   {
     "name": "Portal",
     "description": "Main page listing all your docker apps with their host links.",
-    "host": "http://portal.localhost"
+    "host": "http://portal.taiji.freeddns.org"
   }
 ]

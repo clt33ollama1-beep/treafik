@@ -11,13 +11,17 @@ docker compose up -d --build
 
 | What | URL |
 |---|---|
-| Portal (main page) | http://portal.localhost |
+| Portal (main page) | http://portal.taiji.freeddns.org (or http://portal.localhost locally) |
 | Traefik dashboard | http://localhost:8080 |
 | Sample app (whoami) | http://whoami.localhost |
 
 > `*.localhost` resolves automatically on Windows/macOS/Linux — no hosts-file
-> edits needed. To use a real domain instead, change the `Host(...)` rules in
-> `docker-compose.yml` and add DNS entries pointing at this machine.
+> edits needed. The portal also answers on `portal.taiji.freeddns.org`; for
+> that to work from outside your LAN, the DNS record for
+> `portal.taiji.freeddns.org` must point at your public IP and port 80 must be
+> forwarded to this machine. To expose more apps on the domain, add
+> `Host(`<sub>.taiji.freeddns.org`)` rules the same way (and DNS records for
+> each subdomain, if your provider doesn't support wildcards).
 
 ## How the portal builds its list
 
